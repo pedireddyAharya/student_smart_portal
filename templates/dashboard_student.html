@@ -1,0 +1,26 @@
+student_email = user[2].strip().lower()
+
+cur.execute(
+    "SELECT subject, percentage FROM attendance WHERE student=?",
+    (student_email,)
+)
+attendance_data = cur.fetchall()
+
+cur.execute(
+    "SELECT subject, marks FROM marks WHERE student=?",
+    (student_email,)
+)
+marks_data = cur.fetchall()
+st.subheader("📊 Attendance")
+if attendance_data:
+    for a in attendance_data:
+        st.write(f"{a[0]} : {a[1]}%")
+else:
+    st.info("No attendance records found")
+
+st.subheader("📝 Marks")
+if marks_data:
+    for m in marks_data:
+        st.write(f"{m[0]} : {m[1]}")
+else:
+    st.info("No marks records found")

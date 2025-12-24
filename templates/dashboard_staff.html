@@ -1,0 +1,31 @@
+student_email = st.text_input("Student Email").strip().lower()
+subject = st.text_input("Subject")
+attendance = st.number_input("Attendance %", 0, 100)
+marks = st.number_input("Marks", 0, 100)
+
+if st.button("Upload Attendance & Marks"):
+    cur.execute(
+        "INSERT INTO attendance (student, subject, percentage) VALUES (?, ?, ?)",
+        (student_email, subject, attendance)
+    )
+    cur.execute(
+        "INSERT INTO marks (student, subject, marks) VALUES (?, ?, ?)",
+        (student_email, subject, marks)
+    )
+    conn.commit()
+    st.success("Data uploaded successfully")
+elif role == "Staff":
+    st.subheader("🗓️ Upload Class Schedule")
+
+student_email = st.text_input("Student Email (for schedule)").strip().lower()
+subject = st.text_input("Subject Name")
+day = st.selectbox("Day", ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"])
+time = st.text_input("Class Time (e.g. 10:00 AM - 11:00 AM)")
+
+if st.button("Add Schedule"):
+    cur.execute(
+        "INSERT INTO schedule (student, subject, day, time) VALUES (?, ?, ?, ?)",
+        (student_email, subject, day, time)
+    )
+    conn.commit()
+    st.success("Class schedule added successfully")
